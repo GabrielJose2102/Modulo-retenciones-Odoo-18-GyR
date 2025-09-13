@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- =========================================================
+         VISTA LISTA (TREE)
+    ========================================================= -->
+    <record id="view_iva_retention_tree" model="ir.ui.view">
+        <field name="name">iva.retention.tree</field>
+        <field name="model">iva.retention</field>
+        <field name="arch" type="xml">
+            <list string="Comprobantes de Retención de IVA" create="false">
+                <field name="name" string="Nro. Comprobante"/>
+                <field name="date" string="Fecha"/>
+                <field name="fiscal_period" string="Período Fiscal"/>
+                <field name="partner_name" string="Empresa Retenida"/>
+                <field name="invoice_number" string="Nro. Factura"/>
+                <field name="tax_base" string="Base Imponible" widget="monetary"/>
+                <field name="vat_amount" string="IVA" widget="monetary"/>
+                <field name="tax_percent" string="% Retención"/>
+                <field name="tax_retained" string="Monto Retenido" widget="monetary"/>
+                <field name="invoice_affected" string="Factura relacionada"/>
+                <!-- <field name="affected_invoice" string="Factura relacionada"/> -->
+                <field name="partner_name" string="Empresa Retenida"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================================================
+         VISTA FORMULARIO (FORM)
+    ========================================================= -->
+    <record id="view_iva_retention_form" model="ir.ui.view">
+        <field name="name">iva.retention.form</field>
+        <field name="model">iva.retention</field>
+        <field name="arch" type="xml">
+            <form string="Comprobante de Retención de IVA">
+
+            <header>
+                <button name="action_print_receipt"
+                        string="Imprimir Comprobante"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-check"/>
+
+                <button name="action_confirm_retention"
+                        type="object"
+                        string="Confirmar Retención"
+                        class="btn-primary"
+                        invisible= "state != 'draft'"/>
+
+                <button name="action_cancel_retention"
+                        type="object"
+                        string="Cancelar"
+                        class="btn-primary"
+                        invisible= "state != 'confirmed'"/>
+
+            </header>
+
+            <!-- Barra de estado del viaje -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+                <div style="min-width: 250px;">
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,confirmed,cancel"
+                        style="width: 100%;" />
+                </div>
+            </div>
+
+
+                <sheet>
+                    <!-- Encabezado -->
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Nro. comprobante"/></h1>
+                        <group>
+                            <field name="date"/>
+                            <field name="fiscal_period"/>
+                            <field name="accounting_journal"/>
+                            <field name="rate_usd"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </div>
+
+                    <notebook>
+                        <!-- Empresa Retenedora -->
+                        <page string="Empresa Retenedora">
+                            <group>
+                                <field name="company_name"/>
+                                <field name="company_rif"/>
+                                <field name="company_address"/>
+                            </group>
+                        </page>
+
+                        <!-- Empresa Retenida -->
+                        <page string="Empresa Retenida">
+                            <group>
+                                <field name="partner_name"/>
+                                <field name="partner_rif"/>
+                                <field name="partner_address"/>
+                            </group>
+                        </page>
+
+                        <!-- Detalle Operación -->
+                        <page string="Detalle Operación">
+                            <group>
+                                <field name="transaction_date"/>
+                            </group>
+                            <group string="Referencias">
+                                <field name="invoice_number"/>
+                                <field name="control_number"/>
+                                <field name="debit_note_number"/>
+                                <field name="credit_note_number"/>
+                                <field name="transaction_type"/>
+                                <field name="invoice_affected"/>
+                            </group>
+                        </page>
+
+                        <!-- Montos -->
+                        <page string="Montos (Bs)">
+                            <group>
+                                <field name="invoice_amount"/>
+                                <field name="tax_exempt_amount"/>
+                                <field name="tax_base"/>
+                                <field name="vat_amount"/>
+                                <field name="tax_percent"/>
+                                <field name="tax_retained"/>
+                            </group>
+                        </page>
+
+                        <!-- Montos -->
+                        <page string="Montos (USD)">
+                            <group>
+                                <field name="invoice_amount_usd"/>
+                                <field name="tax_exempt_amount_usd"/>
+                                <field name="tax_base_usd"/>
+                                <field name="vat_amount_usd"/>
+                                <field name="tax_percent"/>
+                                <field name="tax_retained_usd"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <!-- Chatter al lado -->
+                <div class="oe_chatter" role="complementary" oe_chatter_position="sided">
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================================================
+         ACCIÓN
+    ========================================================= -->
+    <record id="action_iva_retention" model="ir.actions.act_window">
+        <field name="name">Comprobantes de Retención de IVA</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">iva.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_iva_retention_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea comprobantes de retención de IVA desde tus facturas.
+            </p>
+        </field>
+    </record>
+
+    <!-- =========================================================
+         MENÚ
+    ========================================================= -->
+    <menuitem id="menu_iva_retention_root"
+              name="Retenciones de IVA"
+              parent="account.menu_finance_payables"
+              action="action_iva_retention"
+              sequence="10"/>
+</odoo>

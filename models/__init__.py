@@ -5,3 +5,13 @@ from . import purchase_order
 from . import purchase_order_line
 from . import sale_order
 from . import sale_order_line
+from . import iva_retention
+from . import iva_retention_sale
+from . import retention_condition
+from . import retention_gazette
+from . import islr_retention
+from . import islr_retention_line
+from . import islr_retention_sale
+from . import islr_retention_line_sale
+from . import product_template
+#from . import res_partner

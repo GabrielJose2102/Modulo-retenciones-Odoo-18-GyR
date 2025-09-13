@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="record_name" model="model_name">
+        <field name="name">res.partner.from.inherit.ret</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref=""></field>
+        <field name="arch" type="xml"></field>
+    </record>
+
+</odoo>

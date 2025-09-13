@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iva_retention_user,access.iva.retention.user,model_iva_retention,base.group_user,1,1,1,1
+access_iva_retention_sale_user,access.iva.retention.sale.user,model_iva_retention_sale,base.group_user,1,1,1,1
+access_retention_condition_user,retention.condition user,model_retention_condition,account.group_account_user,1,1,1,1
+access_islr_retention,access_islr_retention,model_islr_retention,,1,1,1,1
+access_islr_retention_line,access_islr_retention_line,model_islr_retention_line,,1,1,1,1
+access_islr_retention_sale,access_islr_retention_sale,model_islr_retention_sale,,1,1,1,1
+access_islr_retention_line_sale,access_islr_retention_line_sale,model_islr_retention_line_sale,,1,1,1,1
+access_retention_gaceta_user,access.retention.gaceta,model_retention_gaceta,base.group_user,1,1,1,1

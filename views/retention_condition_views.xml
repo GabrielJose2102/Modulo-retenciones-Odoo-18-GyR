@@ -1,0 +1,68 @@
+<odoo>
+    <record id="view_retention_condition_form" model="ir.ui.view">
+        <field name="name">retention.condition.form</field>
+        <field name="model">retention.condition</field>
+        <field name="arch" type="xml">
+            <form string="Condición de Retención ISLR">
+                <sheet>
+                    <group>
+                        <field name="gaceta_id"/>
+                        <field name="name"/>
+                        <field name="descripcion"/>
+                        <field name="tipo_contribuyente"/>
+                        <field name="situacion_fiscal"/>
+                        <field name="porcentaje_base"/>
+                        <field name="porcentaje_retencion"/>
+                        <field name="aplica_tarifa_2"/>
+                        <field name="monto_aplica_por_mayor"/>
+                        <field name="tiene_sustraendo"/>
+                        <field name="sustraendo"/>
+                        <field name="monto_minimo"/>
+                        <field name="actividad"/>
+                        <field name="concepto_legal"/>
+                        <field name="impuesto_islr_id"/>
+                        <field name="company_id"></field>
+                    </group>
+
+                    <!-- Chatter al lado -->
+                    <div class="oe_chatter" role="complementary" oe_chatter_position="sided">
+                        <chatter/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retention_condition_tree" model="ir.ui.view">
+        <field name="name">retention.condition.tree</field>
+        <field name="model">retention.condition</field>
+        <field name="arch" type="xml">
+            <list string="Condiciones de Retención ISLR">
+                <field name="name"/>
+                <field name="tipo_contribuyente"/>
+                <field name="situacion_fiscal"/>
+                <field name="porcentaje_retencion"/>
+                <field name="tiene_sustraendo"/>
+                <field name="impuesto_islr_id"/>
+                <field name="company_id"></field>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_retention_condition" model="ir.actions.act_window">
+        <field name="name">Condiciones de Retención</field>
+        <field name="res_model">retention.condition</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>
+                Administra aquí las condiciones para aplicar la retención del ISLR según la gaceta correspondiente.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_retention_condition"
+              name="Condiciones para Retención ISLR"
+              parent="account.account_account_menu"
+              action="action_retention_condition"
+              sequence="20"/>
+</odoo>

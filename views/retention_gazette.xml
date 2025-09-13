@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_retention_gaceta_form" model="ir.ui.view">
+        <field name="name">retention.gaceta.form</field>
+        <field name="model">retention.gaceta</field>
+        <field name="arch" type="xml">
+            <form string="Gaceta de Retención ISLR">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="anio"/>
+                        <field name="decreto"/>
+                        <field name="unidad_tributaria"/>
+                        <field name="factor"/>
+                        <field name="sustraendo_1"/>
+                        <field name="sustraendo_3"/>
+                        <field name="importe_referencia"/>
+                        <field name="company_id"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Condiciones asociadas">
+                            <field name="condition_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="tipo_contribuyente"/>
+                                    <field name="situacion_fiscal"/>
+                                    <field name="porcentaje_base"/>
+                                    <field name="porcentaje_retencion"/>
+                                    <field name="aplica_tarifa_2"/>
+                                    <field name="monto_aplica_por_mayor"/>
+                                    <field name="tiene_sustraendo"/>
+                                    <field name="sustraendo"/>
+                                    <field name="monto_minimo"/>
+                                    <field name="actividad"/>
+                                    <field name="concepto_legal"/>
+                                    <field name="impuesto_islr_id"/>
+                                    <field name="company_id"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="tipo_contribuyente"/>
+                                        <field name="situacion_fiscal"/>
+                                        <field name="porcentaje_base"/>
+                                        <field name="porcentaje_retencion"/>
+                                        <field name="aplica_tarifa_2"/>
+                                        <field name="monto_aplica_por_mayor"/>
+                                        <field name="tiene_sustraendo"/>
+                                        <field name="sustraendo"/>
+                                        <field name="monto_minimo"/>
+                                        <field name="actividad"/>
+                                        <field name="concepto_legal"/>
+                                        <field name="impuesto_islr_id"/>
+                                        <field name="company_id"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <!-- Chatter al lado -->
+                    <div class="oe_chatter" role="complementary" oe_chatter_position="sided">
+                        <chatter/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+        <!-- Acción para acceder al modelo -->
+        <record id="action_retention_gaceta" model="ir.actions.act_window">
+            <field name="name">Tabla de condiciones de retención ISLR</field>
+            <field name="res_model">retention.gaceta</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <!-- Menú para acceder desde Contabilidad -->
+        <menuitem id="menu_retention_gaceta_root"
+                    name="Tabla de condiciones de retención ISLR"
+                    parent="account.account_account_menu"
+                    action="action_retention_gaceta"
+                    sequence="20"/>
+
+</odoo>

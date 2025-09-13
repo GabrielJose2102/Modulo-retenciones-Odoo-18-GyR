@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Vista árbol de comprobantes -->
+  <record id="view_islr_retention_sale_tree" model="ir.ui.view">
+    <field name="name">islr.retention.sale.tree</field>
+    <field name="model">islr.retention.sale</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="date"/>
+        <field name="partner_name"/>
+        <field name="fiscal_period"/>
+        <field name="company_id"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Vista formulario de comprobantes -->
+  <record id="view_islr_retention_sale_form" model="ir.ui.view">
+    <field name="name">islr.retention.sale.form</field>
+    <field name="model">islr.retention.sale</field>
+    <field name="arch" type="xml">
+      <form string="Comprobante ISLR">
+
+            <header>
+                <button name="action_print_receipt"
+                        string="Imprimir Comprobante"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-check"/>
+
+                <button name="action_confirm_retention"
+                        type="object"
+                        string="Confirmar Retención"
+                        class="btn-primary"
+                        invisible= "state != 'draft'"/>
+
+            </header>
+
+            <!-- Barra de estado del viaje -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+                <div style="min-width: 250px;">
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,confirmed"
+                        style="width: 100%;" />
+                </div>
+            </div>
+
+        <sheet>
+          <group>
+            <group>
+              <field name="partner_name"/>
+              <field name="partner_rif"/>
+              <field name="partner_address"/>
+            </group>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="date"/>
+              <field name="fiscal_period"/>
+              <field name="company_id"/>
+              <field name="accounting_journal"/>
+              <field name="rate_usd"/>
+              <field name="currency_id"/>
+            </group>
+            <group>
+              <field name="company_name"/>
+              <field name="company_rif"/>
+              <field name="company_address"/>
+            </group>
+            
+          </group>
+          <notebook>
+            <page string="Líneas de retención">
+              <field name="line_ids">
+                <list editable="bottom">
+                  <field name="invoice_id"/>
+                  <field name="nro_control"/>
+                  <field name="nro_factura_proveedor"/>
+                  <field name="invoice_date"/>
+                  <field name="concepto"/>
+                  <field name="base_imponible"/>
+                  <field name="base_imponible_bs"/>
+                  <field name="porcentaje_retencion"/>
+                  <field name="sustraendo"/>
+                  <field name="monto_retenido" readonly="1"/>
+                  <field name="monto_retenido_bs" readonly="1"/>
+                  <field name="condicion_id"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+
+        <!-- <footer>
+          <button name="print_islr_report" type="object" class="btn-primary" string="Imprimir Comprobante"/>
+        </footer> -->
+      </form>
+    </field>
+  </record>
+
+  <!-- Acción -->
+  <record id="action_islr_retention_sale" model="ir.actions.act_window">
+    <field name="name">Retenciones ISLR Clientes</field>
+    <field name="res_model">islr.retention.sale</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Menú -->
+  <menuitem id="menu_islr_retention_sale_root" name="Retenciones ISLR Clientes" parent="account.menu_finance_receivables" action="action_islr_retention_sale" sequence="10"/>
+
+</odoo>

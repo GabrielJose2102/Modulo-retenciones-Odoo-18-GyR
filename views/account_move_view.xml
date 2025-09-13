@@ -5,8 +5,58 @@
     <field name="model">account.move</field>
     <field name="inherit_id" ref="account.view_move_form"/>
     <field name="arch" type="xml">
+
+      <xpath expr="//header" position="inside">
+        <button 
+            name="action_generate_retention_iva" 
+            type="object" 
+            string="Asignar Retención IVA" 
+            class="oe_highlight"
+            invisible="not activar_retencion or state != 'draft'"/>
+
+          <button 
+            name="finalize_retention_iva" 
+            type="object" 
+            string="Confirmar Retención IVA" 
+            class="oe_highlight"
+            invisible="not activar_retencion or state != 'posted'"/>
+
+          <button name="action_generate_retention_islr"
+            type="object"
+            string="Asignar Retención ISLR"
+            class="btn-primary"
+            icon="fa-calculator"
+            invisible="not activar_retencion_islr or state != 'draft'"/>
+
+          <button name="action_finalize_retention_islr"
+            type="object"
+            string="Aplicar Retención ISLR"
+            class="btn-primary"
+            icon="fa-check"
+            invisible="not activar_retencion_islr or state != 'posted'"/>
+            
+            <button name="debug_balance"
+            type="object"
+            string="Debbug Balance"
+            class="btn-primary"/>
+
+      </xpath>
+
+            <!-- ISLR -->
       <xpath expr="//field[@name='invoice_date']" position="after">
-        <field name="rate_usd" widget="float"/>
+          <field name="rate_usd" widget="float"/>
+          <field name="total_quantity" readonly="1"/>
+      </xpath>
+
+      <!-- <xpath expr="//field[@name='amount_residual']" position="after">
+          <field name="ret_islr_bs" readonly="1"/>
+      </xpath> -->
+
+          <!-- IVA -->
+      <xpath expr="//field[@name='ref']" position="after">
+        <field name="activar_retencion" class="oe_inline"/>
+        <field name="activar_retencion_islr"/>
+        <field name="activar_retencion_islr_dual" invisible="not activar_retencion_islr"/>
       </xpath>
 
       <xpath expr="//field[@name='invoice_line_ids']//field[@name='price_unit']" position="after">
@@ -19,33 +69,119 @@
 
       <!-- En un grupo separado debajo del total -->
       <xpath expr="//field[@name='amount_residual']" position="after">
-          <div class="oe_subtotal_footer_separator" groups="account.group_account_invoice">
+        <div class="oe_subtotal_footer_separator" groups="account.group_account_invoice" style="width: 100%;">
+          <div class="row">
+
+            <!-- COLUMNA IZQUIERDA: Todo en Bs -->
+            <div class="col-md-6">
               <div class="row">
-                  <!-- Columna Bs -->
-                  <div class="col-6">
-                      <label for="exento_bs"/>
-                      <field name="exento_bs" readonly="1"/>
-                      <label for="big_bs"/>
-                      <field name="big_bs" readonly="1"/>
-                      <label for="iva_bs"/>
-                      <field name="iva_bs" readonly="1"/>
-                      <label for="amount_total_bs"/>
-                      <field name="amount_total_bs" readonly="1"/>
+
+                <!-- Totales Bs -->
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2" >Totales (Bs)</h6>
+                  <div class="form-row small-field-group">
+                    <div class="form-group col-12">
+                      <label for="exento_bs" >Exento</label>
+                      <field name="exento_bs" readonly="1" class="form-control form-control-sm"/>
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="big_bs" >Base Imponible</label>
+                      <field name="big_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="iva_bs" >IVA</label>
+                      <field name="iva_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="amount_total_invoice_bs" >Total</label>
+                      <field name="amount_total_invoice_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
                   </div>
-                  <!-- Columna USD -->
-                  <div class="col-6">
-                      <label for="exento_usd"/>
-                      <field name="exento_usd" readonly="1"/>
-                      <label for="big_usd"/>
-                      <field name="big_usd" readonly="1"/>
-                      <label for="iva_usd"/>
-                      <field name="iva_usd" readonly="1"/>
-                      <label for="amount_total_usd"/>
-                      <field name="amount_total_usd" readonly="1"/>
+                </div>
+
+                <!-- Retenciones Bs -->
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2" >Retenciones (Bs)</h6>
+                  <div class="form-row small-field-group">
+                    <div class="form-group col-12">
+                      <label for="tax_base_bs" >Base Imponible</label>
+                      <field name="tax_base_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="ret_iva_bs" >Ret. IVA</label>
+                      <field name="ret_iva_bs" readonly="1" class="form-control form-control-sm"/>
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="ret_islr_bs" >Ret. ISLR</label>
+                      <field name="ret_islr_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="amount_total_bs" >Total con retenciones</label>
+                      <field name="amount_total_bs" readonly="1" class="form-control form-control-sm" />
+                    </div>
                   </div>
+                </div>
+
               </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Todo en USD -->
+            <div class="col-md-6">
+              <div class="row">
+
+                <!-- Totales USD -->
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2" >Totales (USD)</h6>
+                  <div class="form-row small-field-group">
+                    <div class="form-group col-12">
+                      <label for="exento_usd" >Exento</label>
+                      <field name="exento_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="big_usd" >Base Imponible</label>
+                      <field name="big_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="iva_usd" >IVA</label>
+                      <field name="iva_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="amount_total_invoice_usd" >Total</label>
+                      <field name="amount_total_invoice_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Retenciones USD -->
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2" >Retenciones (USD)</h6>
+                  <div class="form-row small-field-group">
+                    <div class="form-group col-12">
+                      <label for="tax_base_usd" >Base Imponible</label>
+                      <field name="tax_base_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="ret_iva_usd" >Ret. IVA</label>
+                      <field name="ret_iva_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="ret_islr_usd" >Ret. ISLR</label>
+                      <field name="ret_islr_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="amount_total_usd" >Total con retenciones</label>
+                      <field name="amount_total_usd" readonly="1" class="form-control form-control-sm" />
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
+        </div>
       </xpath>
+
 
     </field>
   </record>
